@@ -1,0 +1,50 @@
+services:
+  3d-radar:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: 3d-model-radar
+    restart: unless-stopped
+
+    # Все настройки (прокси, LLM, Telegram, парсеры) берутся из .env
+    env_file:
+      - .env
+
+    environment:
+      # База внутри контейнера; хост-папка ./data монтируется в /app/data
+      - DB_PATH=/app/data/models.db
+
+    volumes:
+      # models.db переживает перезапуски и пересборки контейнера
+      - ./data:/app/data
+      - ./logs:/app/logs
+
+    # Если в .env прокси указан как 127.0.0.1/localhost (прокси-клиент на хосте),
+    # внутри Docker его нужно заменить на host.docker.internal.
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+    healthcheck:
+      test: ["CMD-SHELL", "python -c 'import sqlite3; sqlite3.connect(\"/app/data/models.db\")' || exit 1"]
+      interval: 60s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+    # Ограничения ресурсов
+    mem_limit: 512m
+    mem_reservation: 256m
+
+networks:
+  default:
+    driver: bridge
+    driver_opts:
+      # Docker Desktop/VPN: сниженный MTU лечит обрыв TLS через SOCKS5-прокси
+      # (Chrome-отпечаток шлёт крупный ClientHello, который не проходит при MTU 1500).
+      com.docker.network.driver.mtu: 1350

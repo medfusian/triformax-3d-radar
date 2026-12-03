@@ -1,0 +1,25 @@
+# 3D Model Radar - Dependencies
+
+# HTTP и асинхронность
+httpx[http2,socks,brotli]>=0.25.0,<1.0
+curl_cffi>=0.7.0
+
+# Legacy-парсеры (thingiverse, cults3d и др.), отключены через ENABLED_SCRAPERS
+beautifulsoup4>=4.12.0
+lxml>=4.9.0
+
+# База данных
+aiosqlite>=0.19.0
+
+# ИИ-аналитика (OpenAI-совместимый API, включая Gemini)
+openai>=1.30.0,<4.0.0
+
+# Отправка в Telegram
+python-telegram-bot>=20.7,<21.0.0
+
+# Утилиты
+python-dotenv>=1.0.0
+pydantic>=2.6.0
+
+# Логирование
+loguru>=0.7.2

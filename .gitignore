@@ -1,0 +1,41 @@
+# --- Секреты и локальные данные ---
+.env
+.env.*
+!.env.example
+*.db
+*.sqlite
+*.sqlite3
+models.db
+data/
+logs/
+*.log
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# --- IDE / OS ---
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+
+# --- Отладочные и временные скрипты ---
+diag_check.py
+_dryrun_out.txt
+_docker_build.log
+compose_up.log
+
+# --- AI-агенты и локальные MCP-конфиги ---
+.claude/
+.agentsroom/
+.mcp.json

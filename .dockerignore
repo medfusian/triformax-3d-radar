@@ -1,0 +1,54 @@
+# Временные файлы
+*.pyc
+*.pyo
+*.pyd
+__pycache__/
+*.py[l]
+
+# Git
+.git
+.gitignore
+
+# Docker
+Dockerfile
+docker-compose.yml
+.dockerignore
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Локальные файлы
+*.log
+.env
+.env.develop
+.env.production
+.env.local
+
+# Тесты
+test_*.py
+*/tests/
+*/test_*
+
+# Документация
+*.md
+docs/
+
+# Данные (будут монтированы отдельно)
+data/
+logs/
+models.db
+
+# Оставляем только необходимое
+!main.py
+!config.py
+!models.py
+!requirements.txt
+!scrapers/
+!llm/
+!telegram_notifier.py
+!init_db.py
+!docker-entrypoint.sh
